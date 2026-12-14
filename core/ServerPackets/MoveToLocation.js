@@ -11,7 +11,7 @@ class MoveToLocation {
       .writeD(targetZ)
       .writeD(originX)
       .writeD(originY)
-      .writeD(originZ)
+      .writeD(originZ);
   }
 
   getBuffer() {
