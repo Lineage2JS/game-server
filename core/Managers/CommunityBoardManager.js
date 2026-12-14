@@ -7,10 +7,10 @@ class CommunityBoardManager {
   }
   
   enable() {
-    const dir = path.join(process.cwd(), 'datapack/html/community');
+    const htmlDir = path.join(process.cwd(), 'datapack/html/community');
 
-    fs.readdirSync(dir).forEach(file => {
-      this._htmlMessages[file] = fs.readFileSync(path.join(dir, file), 'utf8');
+    fs.readdirSync(htmlDir).forEach(file => {
+      this._htmlMessages[file] = fs.readFileSync(path.join(htmlDir, file), 'utf8');
     });
   }
 
