@@ -1,12 +1,12 @@
 const ServerPacket = require('./ServerPacket'); 
 
 class TargetSelected {
-  constructor(objectId, color = 0) {
+  constructor(objectId, levelDiff) {
     this._packet = new ServerPacket();
     this._packet
       .writeC(0xBF)
       .writeD(objectId)
-      .writeH(color);
+      .writeH(levelDiff);
   }
 
   getBuffer() {

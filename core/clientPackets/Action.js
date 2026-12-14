@@ -32,7 +32,7 @@ class Action extends ClientPacketNew {
       ]));
 
       if (player.target === null) { // TODO if entity not dead
-        client.sendPacket(new serverPackets.TargetSelected(entity.objectId));
+        client.sendPacket(new serverPackets.TargetSelected(entity.objectId, 0));
 
         player.target = entity.objectId;
 
@@ -40,7 +40,7 @@ class Action extends ClientPacketNew {
       }
 
       if (player.target !== entity.objectId) {
-        client.sendPacket(new serverPackets.TargetSelected(entity.objectId));
+        client.sendPacket(new serverPackets.TargetSelected(entity.objectId, 0));
 
         player.target = entity.objectId;
 
@@ -63,7 +63,7 @@ class Action extends ClientPacketNew {
       ]));
 
       if (player.target === null) { // TODO if entity not dead
-        client.sendPacket(new serverPackets.TargetSelected(entity.objectId));
+        client.sendPacket(new serverPackets.TargetSelected(entity.objectId, 0));
 
         player.target = entity.objectId;
 
@@ -71,7 +71,7 @@ class Action extends ClientPacketNew {
       }
 
       if (player.target !== entity.objectId) {
-        client.sendPacket(new serverPackets.TargetSelected(entity.objectId));
+        client.sendPacket(new serverPackets.TargetSelected(entity.objectId, 0));
 
         player.target = entity.objectId;
 

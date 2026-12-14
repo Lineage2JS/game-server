@@ -8,6 +8,9 @@ class SendProtocolVersion extends ClientPacketNew {
     const version = this.readD();
     const isValidProtocolVersion = version === config.main.CLIENT_PROTOCOL_VERSION;
 
+    // TODO if false?
+    // check version and set or not set.
+
     client.setProtocolVersion(version);
     client.sendPacket(new serverPackets.VersionCheck(isValidProtocolVersion, config.main.encryptionKeys.XOR), false);
   }
