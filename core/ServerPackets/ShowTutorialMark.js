@@ -1,11 +1,11 @@
 const ServerPacket = require('./ServerPacket'); 
 
 class ShowTutorialMark {
-  constructor(blink) {
+  constructor(markId) {
     this._packet = new ServerPacket();
     this._packet
       .writeC(0xBA)
-      .writeD(blink);
+      .writeD(markId);
   }
 
   getBuffer() {
