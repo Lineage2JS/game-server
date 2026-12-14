@@ -75,7 +75,7 @@ class EntitiesManager {
     });
 
     npcManager.on('stop', npc => {
-      const packet = new serverPackets.StopMove(npc.objectId, npc.x, npc.y, npc.z);
+      const packet = new serverPackets.StopMove(npc.objectId, npc.x, npc.y, npc.z, 0);
 
       playersManager.broadcastPacket(packet);
     });

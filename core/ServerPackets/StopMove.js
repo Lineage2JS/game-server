@@ -1,7 +1,7 @@
 const ServerPacket = require('./ServerPacket'); 
 
 class StopMove {
-  constructor(objectId, x, y, z) {
+  constructor(objectId, x, y, z, heading) {
     this._packet = new ServerPacket();
     this._packet
       .writeC(0x59)
@@ -9,7 +9,7 @@ class StopMove {
       .writeD(x)
       .writeD(y)
       .writeD(z)
-      .writeD(0);
+      .writeD(heading);
   }
 
   getBuffer() {
