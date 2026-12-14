@@ -1,11 +1,11 @@
 const ServerPacket = require('./ServerPacket'); 
 
 class AuthLoginFail {
-  constructor(reason) {
+  constructor(reasonCode) {
     this._packet = new ServerPacket();
     this._packet
       .writeC(0x12)
-      .writeC(reason);
+      .writeC(reasonCode);
   }
 
   getBuffer() {
