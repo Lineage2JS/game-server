@@ -2,6 +2,7 @@ const EventEmitter = require('events');
 const ai = require('./../../datapack/ai');
 const npcHtmlMessagesManager = require('./NpcHtmlMessagesManager');
 const npcEventBus = require('./../Events/NpcEventBus');
+const eventBusNew = require('./../Events/EventBusNew');
 
 class AiManager extends EventEmitter {
   constructor() {
@@ -45,7 +46,7 @@ class AiManager extends EventEmitter {
       this.emit('showSkillList', talker);
     });
 
-    npcEventBus.on('teleport', (talker, position) => {
+    eventBusNew.on('teleport', ({ talker, position }) => {
       this.emit('teleport', talker, position);
     });
   }

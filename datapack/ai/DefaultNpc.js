@@ -1,8 +1,10 @@
 const npcEventBus = require('./../../core/Events/NpcEventBus');
+const eventBusNew = require('./../../core/Events/EventBusNew');
 
 class DefaultNpc {
   constructor() {
     this.npcEventBus = npcEventBus;
+    this.eventBusNew = eventBusNew;
   }
 
   onTalkSelected(talker) {
@@ -124,7 +126,7 @@ class DefaultNpc {
   }
 
   teleport(talker, position) {
-    this.npcEventBus.emit('teleport', talker, position);
+    this.eventBusNew.emit('teleport', { talker, position });
   }
 }
 
