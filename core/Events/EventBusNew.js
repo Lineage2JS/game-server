@@ -5,30 +5,35 @@ class EventBusNew {
 
   on(event, handler) {
     if (!this.listeners.has(event)) {
-      this.listeners.set(event, []);
+      this.listeners.set(event, new Set());
     }
     
-    this.listeners.get(event).push(handler);
+    this.listeners.get(event).add(handler);
   }
 
-  // off(event, handler) { // TODO как лучше для async операций?
-  //   if (this.listeners.has(event)) {
-  //     const handlers = this.listeners.get(event);
-  //     const index = handlers.indexOf(handler);
+  off(event, handler) {
+    const handlers = this.listeners.get(event);
 
-  //     if (index !== -1) {
-  //       handlers.splice(index, 1); // Вот тут
-  //     }
-  //   }
-  // }
+    if (!handlers) {
+      return;
+    }
+
+    handlers.delete(handler);
+
+    if (handlers.size === 0) {
+      this.listeners.delete(event);
+    }
+  }
 
   emit(event, data) {
-    if (this.listeners.has(event)) {
-      const handlers = this.listeners.get(event);
+    if (!this.listeners.has(event)) {
+      return;
+    }
 
-      for (const handler of handlers) {
-        handler(data);
-      }
+    const handlers = this.listeners.get(event);
+
+    for (const handler of handlers) {
+      handler(data);
     }
   }  
 }
