@@ -1,7 +1,7 @@
 const npcManager = require('./NpcManager');
 const serverPackets = require('./../ServerPackets/serverPackets');
 const botsManager = require('./BotsManager');
-const eventBusNew = require('./../Events/EventBusNew');
+const eventBus = require('./../Events/EventBus');
 
 class VisibilityManager {
   constructor() {
@@ -12,7 +12,7 @@ class VisibilityManager {
     this._VISIBILITY_RANGE = 1500;
     this._UPDATE_INTERVAL_MS = 3000;
 
-    eventBusNew.on('player:enter', this._onPlayerEnter.bind(this));
+    eventBus.on('player:enter', this._onPlayerEnter.bind(this));
   }
 
   addPlayer(player) {

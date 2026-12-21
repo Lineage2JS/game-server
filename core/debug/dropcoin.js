@@ -1,4 +1,4 @@
-const eventBus = require('./../Events/EventBusNew');
+const eventBus = require('./../Events/EventBus');
 const serverPackets = require('./../ServerPackets/serverPackets');
 const database = require('./../../database');
 const ID_ADENA = 57;

@@ -2,7 +2,7 @@ const EventEmitter = require('events');
 const schedulerManager = require('./SchedulerManager');
 const database = require('./../../database');
 const serverPackets = require('./../ServerPackets/serverPackets');
-const eventBusNew = require('./../Events/EventBusNew');
+const eventBus = require('./../Events/EventBus');
 
 class PlayersManager extends EventEmitter {
   constructor() {
@@ -30,7 +30,7 @@ class PlayersManager extends EventEmitter {
       const packet = new serverPackets.MoveToLocation(player.objectId, targetX, targetY, targetZ, player.x, player.y, player.z);
       
       this.broadcastPacket(packet);
-      eventBusNew.emit('player:move', player);
+      eventBus.emit('player:move', player);
     });
 
     player.on('pickup', (objectId) => {

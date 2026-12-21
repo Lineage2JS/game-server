@@ -24,7 +24,7 @@ class PlayerAttackHandler {
       }
     ]));
 
-    // eventBusNew.emit('npc:attacked', { npc: target, attacker, damage });
+    // eventBus.emit('npc:attacked', { npc: target, attacker, damage });
   }
 }
 

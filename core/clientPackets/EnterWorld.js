@@ -1,11 +1,11 @@
 const ClientPacketNew = require("./ClientPacketNew");
-const eventBusNew = require('./../Events/EventBusNew');
+const eventBus = require('./../Events/EventBus');
 
 class EnterWorld extends ClientPacketNew {
   async handle() {
     const player = this.getPlayer();
 
-    eventBusNew.emit('player:enter', player);
+    eventBus.emit('player:enter', player);
   }
 }
 

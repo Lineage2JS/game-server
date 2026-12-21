@@ -1,8 +1,8 @@
-const eventBusNew = require('./../../core/Events/EventBusNew');
+const eventBus = require('./../../core/Events/EventBus');
 
 class DefaultNpc {
   constructor() {
-    this.eventBusNew = eventBusNew;
+    this.eventBus = eventBus;
   }
 
   onTalkSelected(talker) {
@@ -10,11 +10,11 @@ class DefaultNpc {
   }
 
   showPage(talker, htmlFileName) {
-    this.eventBusNew.emit('showPage', { talker, htmlFileName });
+    this.eventBus.emit('showPage', { talker, htmlFileName });
   }
 
   setMemo(talker, memo) {
-    this.eventBusNew.emit('setMemo', { talker, memo });
+    this.eventBus.emit('setMemo', { talker, memo });
   }
 
   haveMemo(talker, memo) {
@@ -51,27 +51,27 @@ class DefaultNpc {
   }
 
   showQuestionMark(talker, questionMarkId) {
-    this.eventBusNew.emit('showQuestionMark', { talker, questionMarkId });
+    this.eventBus.emit('showQuestionMark', { talker, questionMarkId });
   }
 
   showRadar(talker, x, y, z) {
-    this.eventBusNew.emit('showRadar', { talker, x, y, z });
+    this.eventBus.emit('showRadar', { talker, x, y, z });
   }
 
   soundEffect(talker, soundName) {
-    this.eventBusNew.emit('soundEffect', { talker, soundName });
+    this.eventBus.emit('soundEffect', { talker, soundName });
   }
 
   giveItem(talker, itemName, itemCount) {
-    this.eventBusNew.emit('giveItem', { talker, itemName, itemCount });
+    this.eventBus.emit('giveItem', { talker, itemName, itemCount });
   }
 
   deleteItem(talker, itemName, itemCount) {
-    this.eventBusNew.emit('deleteItem', { talker, itemName, itemCount });
+    this.eventBus.emit('deleteItem', { talker, itemName, itemCount });
   }
 
   sell(talker, sellList, shopName, fnBuy) {
-    this.eventBusNew.emit('sell', { talker, sellList, shopName, fnBuy });
+    this.eventBus.emit('sell', { talker, sellList, shopName, fnBuy });
   }
 
   addFleeDesire(attacker) {    
@@ -100,7 +100,7 @@ class DefaultNpc {
   }
 
   showSkillList(talker) {
-    this.eventBusNew.emit('showSkillList', { talker });
+    this.eventBus.emit('showSkillList', { talker });
   }
 
   talkSelect(talker) {
@@ -124,7 +124,7 @@ class DefaultNpc {
   }
 
   teleport(talker, position) {
-    this.eventBusNew.emit('teleport', { talker, position });
+    this.eventBus.emit('teleport', { talker, position });
   }
 }
 

@@ -1,5 +1,5 @@
 const database = require('./../../database');
-const eventBusNew = require('./../Events/EventBusNew');
+const eventBus = require('./../Events/EventBus');
 
 class SchedulerManager {
   constructor() {
@@ -58,7 +58,7 @@ class SchedulerManager {
           globalTask.status = 'done';
 
           await database.updateScheduledTask(globalTask);
-          eventBusNew.emit('scheduler:task:completed', globalTask);
+          eventBus.emit('scheduler:task:completed', globalTask);
         }
       }
     }
@@ -77,7 +77,7 @@ class SchedulerManager {
         if (sessionTask.status === 'new' && Date.now() > new Date(sessionTask.scheduledAt)) {
           sessionTask.status = 'done';
 
-          eventBusNew.emit('scheduler:task:completed', sessionTask);
+          eventBus.emit('scheduler:task:completed', sessionTask);
         }
       }
     }

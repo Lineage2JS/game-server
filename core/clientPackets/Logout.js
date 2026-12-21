@@ -1,11 +1,11 @@
 const ClientPacketNew = require("./ClientPacketNew");
-const eventBusNew = require('./../Events/EventBusNew');
+const eventBus = require('./../Events/EventBus');
 
 class Logout extends ClientPacketNew {
   async handle() {
     const player = this.getPlayer();
 
-    eventBusNew.emit('player:exit', player);
+    eventBus.emit('player:exit', player);
   }
 }
 

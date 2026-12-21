@@ -1,5 +1,5 @@
 const enums = require('./../enums');
-const eventBusNew = require('./../Events/EventBusNew');
+const eventBus = require('./../Events/EventBus');
 
 class EntitiesManager {
   constructor() {
@@ -95,7 +95,7 @@ class EntitiesManager {
       playersManager.broadcastPacket(packet);
     });
 
-    eventBusNew.on('player:enter', this._onPlayerEnter.bind(this));
+    eventBus.on('player:enter', this._onPlayerEnter.bind(this));
 
     playersManager.on('updateExp', player => {
       const packet = new serverPackets.StatusUpdate(player.objectId, [

@@ -1,5 +1,5 @@
 const database = require('./../../database');
-const eventBusNew = require('./../Events/EventBusNew');
+const eventBus = require('./../Events/EventBus');
 
 class SchedulerTaskCompletedHandler {
   async handle(data) {
@@ -10,7 +10,7 @@ class SchedulerTaskCompletedHandler {
     }
 
     if (data.type === 'npc-respawn') {
-      eventBusNew.emit('npc:respawn', JSON.parse(data.payload).npcSpawnId); // TODO!!!
+      eventBus.emit('npc:respawn', JSON.parse(data.payload).npcSpawnId); // TODO!!!
     }
   }
 }

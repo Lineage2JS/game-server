@@ -1,4 +1,4 @@
-class EventBusNew {
+class EventBus {
   constructor() {
     this.listeners = new Map();
   }
@@ -38,7 +38,7 @@ class EventBusNew {
   }  
 }
 
-module.exports = new EventBusNew();
+module.exports = new EventBus();
 
 // Сейчас есть
 // player:enter

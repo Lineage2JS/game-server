@@ -9,7 +9,7 @@ const CastState = require('./../states/CastState');
 const FollowState = require('./../states/FollowState');
 const PickupState = require('./../states/PickupState');
 const TalkState = require('./../states/TalkState');
-const eventBusNew = require('./../Events/EventBusNew');
+const eventBus = require('./../Events/EventBus');
 
 class Player extends Character {
   constructor() {
@@ -293,7 +293,7 @@ class Player extends Character {
   }
 
   attack(target) {
-    eventBusNew.emit('player:attack', {
+    eventBus.emit('player:attack', {
       attacker: this,
       target,
     });
