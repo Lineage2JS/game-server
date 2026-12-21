@@ -1,48 +1,47 @@
 const EventEmitter = require('events');
 const ai = require('./../../datapack/ai');
 const npcHtmlMessagesManager = require('./NpcHtmlMessagesManager');
-const npcEventBus = require('./../Events/NpcEventBus');
 const eventBusNew = require('./../Events/EventBusNew');
 
 class AiManager extends EventEmitter {
   constructor() {
     super();
 
-    npcEventBus.on('showPage', (talker, htmlFileName) => {
+    eventBusNew.on('showPage', ({ talker, htmlFileName }) => {
       const htmlMessage = npcHtmlMessagesManager.getHtmlMessageByFileName(htmlFileName)
 
       this.emit('showPage', talker, htmlMessage);
     });
 
-    npcEventBus.on('setMemo', (talker, memo) => {
+    eventBusNew.on('setMemo', ({ talker, memo }) => {
       this.emit('setMemo', talker, memo);
     });
 
-    npcEventBus.on('showQuestionMark', (talker, questionMarkId) => {
+    eventBusNew.on('showQuestionMark', ({ talker, questionMarkId }) => {
       this.emit('showQuestionMark', talker, questionMarkId);
     });
 
-    npcEventBus.on('showRadar', (talker, x, y, z) => {
+    eventBusNew.on('showRadar', ({ talker, x, y, z }) => {
       this.emit('showRadar', talker, x, y, z);
     });
 
-    npcEventBus.on('soundEffect', (talker, soundName) => {
+    eventBusNew.on('soundEffect', ({ talker, soundName }) => {
       this.emit('soundEffect', talker, soundName);
     });
 
-    npcEventBus.on('giveItem', (talker, itemName, itemCount) => {
+    eventBusNew.on('giveItem', ({ talker, itemName, itemCount }) => {
       this.emit('giveItem', talker, itemName, itemCount);
     });
     
-    npcEventBus.on('deleteItem', (talker, itemName, itemCount) => {
+    eventBusNew.on('deleteItem', ({ talker, itemName, itemCount }) => {
       this.emit('deleteItem', talker, itemName, itemCount);
     });
 
-    npcEventBus.on('sell', (talker, sellList, shopName, fnBuy) => {
+    eventBusNew.on('sell', ({ talker, sellList, shopName, fnBuy }) => {
       this.emit('sell', talker, sellList, shopName, fnBuy);
     });
 
-    npcEventBus.on('showSkillList', (talker) => {
+    eventBusNew.on('showSkillList', ({ talker }) => {
       this.emit('showSkillList', talker);
     });
 

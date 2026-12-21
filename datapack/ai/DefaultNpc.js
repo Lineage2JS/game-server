@@ -1,9 +1,7 @@
-const npcEventBus = require('./../../core/Events/NpcEventBus');
 const eventBusNew = require('./../../core/Events/EventBusNew');
 
 class DefaultNpc {
   constructor() {
-    this.npcEventBus = npcEventBus;
     this.eventBusNew = eventBusNew;
   }
 
@@ -12,11 +10,11 @@ class DefaultNpc {
   }
 
   showPage(talker, htmlFileName) {
-    this.npcEventBus.emit('showPage', talker, htmlFileName);
+    this.eventBusNew.emit('showPage', { talker, htmlFileName });
   }
 
   setMemo(talker, memo) {
-    this.npcEventBus.emit('setMemo', talker, memo);
+    this.eventBusNew.emit('setMemo', { talker, memo });
   }
 
   haveMemo(talker, memo) {
@@ -53,27 +51,27 @@ class DefaultNpc {
   }
 
   showQuestionMark(talker, questionMarkId) {
-    this.npcEventBus.emit('showQuestionMark', talker, questionMarkId);
+    this.eventBusNew.emit('showQuestionMark', { talker, questionMarkId });
   }
 
   showRadar(talker, x, y, z) {
-    this.npcEventBus.emit('showRadar', talker, x, y, z);
+    this.eventBusNew.emit('showRadar', { talker, x, y, z });
   }
 
   soundEffect(talker, soundName) {
-    this.npcEventBus.emit('soundEffect', talker, soundName);
+    this.eventBusNew.emit('soundEffect', { talker, soundName });
   }
 
   giveItem(talker, itemName, itemCount) {
-    this.npcEventBus.emit('giveItem', talker, itemName, itemCount);
+    this.eventBusNew.emit('giveItem', { talker, itemName, itemCount });
   }
 
   deleteItem(talker, itemName, itemCount) {
-    this.npcEventBus.emit('deleteItem', talker, itemName, itemCount);
+    this.eventBusNew.emit('deleteItem', { talker, itemName, itemCount });
   }
 
   sell(talker, sellList, shopName, fnBuy) {
-    this.npcEventBus.emit('sell', talker, sellList, shopName, fnBuy);
+    this.eventBusNew.emit('sell', { talker, sellList, shopName, fnBuy });
   }
 
   addFleeDesire(attacker) {    
@@ -102,7 +100,7 @@ class DefaultNpc {
   }
 
   showSkillList(talker) {
-    this.npcEventBus.emit('showSkillList', talker);
+    this.eventBusNew.emit('showSkillList', { talker });
   }
 
   talkSelect(talker) {
