@@ -58,7 +58,7 @@ class SchedulerManager {
           globalTask.status = 'done';
 
           await database.updateScheduledTask(globalTask);
-          eventBus.emit('scheduler:task:completed', globalTask);
+          eventBus.emit('scheduler:taskCompleted', globalTask);
         }
       }
     }
@@ -77,7 +77,7 @@ class SchedulerManager {
         if (sessionTask.status === 'new' && Date.now() > new Date(sessionTask.scheduledAt)) {
           sessionTask.status = 'done';
 
-          eventBus.emit('scheduler:task:completed', sessionTask);
+          eventBus.emit('scheduler:taskCompleted', sessionTask);
         }
       }
     }

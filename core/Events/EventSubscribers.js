@@ -26,7 +26,7 @@ class EventSubscribers {
     eventBus.on('player:enter', (data) => playerEnterHandler.handle(data));
     eventBus.on('player:exit', (data) => playerExitHandler.handle(data));
     eventBus.on('player:attack', (data) => playerAttackHandler.handle(data));
-    eventBus.on('scheduler:task:completed', (data) => schedulerTaskCompletedHandler.handle(data));
+    eventBus.on('scheduler:taskCompleted', (data) => schedulerTaskCompletedHandler.handle(data));
   }
 }
 
